@@ -72,6 +72,13 @@ func JoinViews(ctx toulmin.Context, b toulmin.Backing) error {
 			options = append(options, option)
 		}
 		rows[i] = map[string]any{"options": options}
+		if extra != nil {
+			row := rows[i].(map[string]any)
+			row["upper-contrast"] = extra[i].upperContrast
+			for d, v := range extra[i].aux {
+				row[fmt.Sprintf("aux-gap-%d", d)] = v
+			}
+		}
 		if review != nil {
 			row := rows[i].(map[string]any)
 			row["grid-votes"] = int64(0)

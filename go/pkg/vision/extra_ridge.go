@@ -26,7 +26,10 @@ type extraVector struct {
 	aux [layeredSize]float32
 	hog [900]float32
 }
-type margins struct{ aux, joint [10]float64 }
+type margins struct {
+	aux, joint    [10]float64
+	upperContrast float64
+}
 
 func readExtra(ref, labels, data []byte) (*extraFit, error) {
 	n := len(labels)
@@ -140,7 +143,10 @@ func (m *extraFit) measure(q *extraVector, train []extraVector) margins {
 			joint[j] += v * float64(m.joint[i][j])
 		}
 	}
-	return margins{gaps(aux), gaps(joint)}
+	// Signed contrast across five upper-center cells of the normalized 7×7 maps.
+	x := q.aux[:spatialSize]
+	contrast := (float64(x[1229]) + float64(x[2355]) + float64(x[3042]) - float64(x[941]) + float64(x[2551])) / 5
+	return margins{aux: gaps(aux), joint: gaps(joint), upperContrast: contrast}
 }
 
 func extraMargins(ctx toulmin.Context, b toulmin.Backing, labels []byte, n int) ([]margins, error) {

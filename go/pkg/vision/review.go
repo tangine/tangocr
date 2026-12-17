@@ -87,17 +87,31 @@ func reviewParallel(n int, f func(int)) {
 }
 
 func bestExcept(scores [10]float64, skip int) int {
-	best := -1
+	best, tied := -1, false
 	for d, v := range scores {
-		if d != skip && (best < 0 || v > scores[best]) {
-			best = d
+		if d == skip {
+			continue
 		}
+		if math.IsNaN(v) || math.IsInf(v, 0) {
+			return -1
+		}
+		if best < 0 || v > scores[best] {
+			best, tied = d, false
+		} else if v == scores[best] {
+			tied = true
+		}
+	}
+	if tied {
+		return -1
 	}
 	return best
 }
 
 func (e *reviewEvidence) measure(opt map[string]any, base [10]float64, d int) {
 	alt := bestExcept(base, d)
+	if alt < 0 {
+		return
+	}
 	var grids, rotations int64
 	var gap float64
 	for j := range 3 {
