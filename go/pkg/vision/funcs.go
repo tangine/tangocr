@@ -1,0 +1,78 @@
+package vision
+
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+
+var Funcs = toulmin.Registry{
+	"GlobalRidgeSupport": {Fn: GlobalRidgeSupport, Usage: `
+in:
+  reference: any
+  labels: any
+  pixels: any
+  deskew: int64
+  coefficients: any
+out:
+  support: any
+`},
+	"MeasureDistortion": {Fn: MeasureDistortion, Usage: `
+in:
+  pixels: any
+out:
+  distortion: any
+`},
+	"RidgeSupport": {Fn: RidgeSupport, Usage: `
+in:
+  reference: any
+  labels: any
+  pixels: any
+  count: int64
+  deskew: int64
+  decay: int64
+out:
+  support: any
+`},
+	"StrokeSupport": {Fn: StrokeSupport, Usage: `
+in:
+  reference: any
+  labels: any
+  pixels: any
+  count: int64
+  deskew: int64
+  decay: int64
+out:
+  support: any
+`},
+	"JoinViews": {Fn: JoinViews, Usage: `
+in:
+  raw: any
+  half: any
+  full: any
+  extra: any
+  reference: any
+  pixels: any
+  labels: any
+out:
+  samples: any
+`},
+	"Alternatives": {Fn: Alternatives, Usage: `
+in:
+  options: any
+out:
+  candidates: any
+  rivals: any
+`},
+	"Extract": {Fn: Extract, Usage: `
+in:
+  pixels: any
+out:
+  features: any
+`},
+	"Neighbors": {Fn: Neighbors, Usage: `
+in:
+  reference: any
+  labels: any
+  features: any
+  count: int64
+out:
+  samples: any
+`},
+}
