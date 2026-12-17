@@ -27,8 +27,7 @@ func PairRanks(ctx toulmin.Context, b toulmin.Backing) error {
 		}
 		var score [10]float64
 		var seen [10]bool
-		delete(s, "selected")
-		joint, best := -1, -1e100
+		joint, best := -1, math.Inf(-1)
 		digits := []int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
 		for _, v := range opts {
 			o, _ := v.(observation)
@@ -59,6 +58,7 @@ func PairRanks(ctx toulmin.Context, b toulmin.Backing) error {
 		if q == x {
 			other = y
 		}
+		delete(s, "selected")
 		s["other"] = int64(other)
 		s["pair"] = int64(min(x, y)*10 + max(x, y))
 		s["gap"] = score[x] - score[y]

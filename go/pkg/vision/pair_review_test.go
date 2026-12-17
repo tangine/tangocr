@@ -33,9 +33,20 @@ func TestPairRanks(t *testing.T) {
 	if sample["valid"] != int64(0) || sample["disagree"] != int64(0) {
 		t.Fatal(sample)
 	}
+	for _, option := range options {
+		option.(observation)["joint-gap"] = -1e120
+	}
+	rank()
+	if sample["disagree"] != int64(0) {
+		t.Fatal("negative scores")
+	}
+	sample["selected"] = true
 	options[1] = options[0]
 	if PairRanks(toulmin.NewContext(), b) == nil {
 		t.Fatal("duplicate label")
+	}
+	if sample["selected"] != true {
+		t.Fatal("invalid measurement changed selection")
 	}
 }
 func TestPairShape(t *testing.T) {
