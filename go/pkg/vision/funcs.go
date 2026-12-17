@@ -89,6 +89,12 @@ out:
   features: any
   trajectory: any
 `},
+	"MeasureShape": {Fn: MeasureShape, Usage: `
+in:
+  pixels: any
+out:
+  samples: any
+`},
 	"Neighbors": {Fn: Neighbors, Usage: `
 in:
   reference: any
