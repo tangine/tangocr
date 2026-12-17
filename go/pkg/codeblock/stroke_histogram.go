@@ -9,20 +9,24 @@ func StrokeHistogram(img *Image, fraction float64) (h [300]float32) {
 	return histogram(deskew(img, fraction))
 }
 func histogram(a [784]float32) (h [300]float32) {
+	gridHistogram(a, &strokeCells, 12, h[:])
+	return
+}
+func gridHistogram(a [784]float32, cells *[784][]cellWeight, bins int, h []float32) {
 	for i := range a {
 		gx := -dot(a[:], 28, i, sobel[0][:], 1)
 		gy := -dot(a[:], 28, i, sobel[1][:], 1)
 		if gx == 0 && gy == 0 {
 			continue
 		}
-		theta := math.Atan2(float64(gy), float64(gx)) * 6 / math.Pi
+		theta := math.Atan2(float64(gy), float64(gx)) * float64(bins/2) / math.Pi
 		bin := math.Floor(theta)
-		k, t := (int(bin)+12)%12, float32(theta-bin)
+		k, t := (int(bin)+bins)%bins, float32(theta-bin)
 		strength := float32(math.Sqrt(float64(gx*gx + gy*gy)))
-		for _, cell := range strokeCells[i] {
+		for _, cell := range cells[i] {
 			v := strength * cell.weight
 			h[cell.start+k] += v * (1 - t)
-			h[cell.start+(k+1)%12] += v * t
+			h[cell.start+(k+1)%bins] += v * t
 		}
 	}
 	var total float64

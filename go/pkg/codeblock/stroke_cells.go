@@ -7,16 +7,20 @@ type cellWeight struct {
 	weight float32
 }
 
-var strokeCells = cellWeights()
+var strokeCells = cellWeights(5, 12)
+var coarseCells = cellWeights(4, 8)
+var fineCells = cellWeights(7, 12)
 
 // Cell centers on the 28×28 grid are at 3.5, 8.5, 13.5, 18.5, 23.5.
-func cellWeights() (cells [784][]cellWeight) {
+func cellWeights(side, bins int) (cells [784][]cellWeight) {
+	step := 25.0 / float64(side)
+	center := float64(side-1) / 2
 	for i := range cells {
-		for c := 0; c < 25; c++ {
-			dx := math.Abs(float64(i%28) - 3.5 - 5*float64(c%5))
-			dy := math.Abs(float64(i/28) - 3.5 - 5*float64(c/5))
-			if dx < 5 && dy < 5 {
-				cells[i] = append(cells[i], cellWeight{12 * c, float32((1 - dx/5) * (1 - dy/5))})
+		for c := 0; c < side*side; c++ {
+			dx := math.Abs(float64(i%28) - 13.5 - step*(float64(c%side)-center))
+			dy := math.Abs(float64(i/28) - 13.5 - step*(float64(c/side)-center))
+			if dx < step && dy < step {
+				cells[i] = append(cells[i], cellWeight{bins * c, float32((1 - dx/step) * (1 - dy/step))})
 			}
 		}
 	}

@@ -11,7 +11,7 @@ type support []map[byte]float64
 func observe(train, labels, query []byte, k int, skew, decay float64, ridge bool) support {
 	descriptor, measure := codeblock.StrokeHistogram, strokeWeights
 	if ridge {
-		descriptor, measure = codeblock.NormalizedHistogram, ridgeWeights
+		descriptor, measure = func(img *codeblock.Image, f float64) [300]float32 { return codeblock.NormalizedHistogram(img, f) }, ridgeWeights
 	}
 	ref := make([][300]float32, len(labels))
 	for i := range ref {

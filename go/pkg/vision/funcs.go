@@ -47,6 +47,7 @@ in:
   half: any
   full: any
   extra: any
+  review: any
   reference: any
   pixels: any
   labels: any

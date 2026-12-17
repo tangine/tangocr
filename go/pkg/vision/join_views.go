@@ -36,12 +36,26 @@ func JoinViews(ctx toulmin.Context, b toulmin.Backing) error {
 			return err
 		}
 	}
+	var review []reviewEvidence
+	if b.Find("in:review") != nil {
+		review, err = reviewScores(ctx, b, labels, len(raw))
+		if err != nil {
+			return err
+		}
+	}
 	var present [256]bool
 	for _, d := range labels {
 		present[d] = true
 	}
 	rows := make([]any, len(raw))
 	for i := range raw {
+		var base [10]float64
+		if review != nil {
+			for d := range base {
+				k := byte(d)
+				base[d] = raw[i][k] + half[i][k] + full[i][k]
+			}
+		}
 		var options []any
 		for d, ok := range present {
 			if !ok {
@@ -52,9 +66,18 @@ func JoinViews(ctx toulmin.Context, b toulmin.Backing) error {
 				option["joint-gap"] = extra[i].joint[d]
 				option["aux-gap"] = extra[i].aux[d]
 			}
+			if review != nil {
+				review[i].measure(option, base, d)
+			}
 			options = append(options, option)
 		}
 		rows[i] = map[string]any{"options": options}
+		if review != nil {
+			row := rows[i].(map[string]any)
+			row["grid-votes"] = int64(0)
+			row["rotation-votes"] = int64(0)
+			row["rotation-gap"] = 0.0
+		}
 	}
 	return b.Set(ctx, "samples", rows)
 }

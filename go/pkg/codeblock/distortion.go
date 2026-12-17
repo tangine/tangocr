@@ -47,7 +47,9 @@ func MeasureDistortion(img *Image) (d Distortion) {
 
 // NormalizedHistogram rescales residual spread after partial shear removal.
 // Clamp the horizontal spread so that narrow strokes stay narrow.
-func NormalizedHistogram(img *Image, fraction float64) [300]float32 {
+// An optional destination receives a 716-value multiscale histogram and
+// an 888-value rotation-averaged histogram, in that order.
+func NormalizedHistogram(img *Image, fraction float64, review ...*[1604]float32) [300]float32 {
 	d := MeasureDistortion(img)
 	residual := d.SigmaX*d.SigmaX - fraction*(2-fraction)*math.Pow(d.Shear*d.SigmaY, 2)
 	sx := math.Sqrt(min(36, max(9, residual))) / 4.2
@@ -55,5 +57,10 @@ func NormalizedHistogram(img *Image, fraction float64) [300]float32 {
 	if sy < 1e-6 {
 		sy = 1
 	}
-	return histogram(resample(img, d, fraction, sx, sy))
+	a := resample(img, d, fraction, sx, sy)
+	h := histogram(a)
+	if len(review) > 0 {
+		reviewHistograms(img, d, fraction, sx, sy, a, h, review[0])
+	}
+	return h
 }
