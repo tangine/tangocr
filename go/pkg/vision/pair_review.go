@@ -103,9 +103,13 @@ func PairEvidence(ctx toulmin.Context, b toulmin.Backing) error {
 	if e != nil {
 		return e
 	}
-	coeff, e := toulmin.Arg[[]byte](ctx, b, "coefficients")
-	if e != nil {
-		return e
+	var coeff []byte
+	useFit := b.Find("in:coefficients") != nil
+	if useFit {
+		coeff, e = toulmin.Arg[[]byte](ctx, b, "coefficients")
+		if e != nil {
+			return e
+		}
 	}
 	if len(ref) != len(labels)*784 || len(labels) == 0 || len(pixels) != 784*len(rows) {
 		return fmt.Errorf("inconsistent pair inputs")
@@ -129,11 +133,28 @@ func PairEvidence(ctx toulmin.Context, b toulmin.Backing) error {
 			imgs = append(imgs, codeblock.Image(pixels[i*784:]))
 		}
 	}
+	withViews := b.Find("out:views") != nil
+	if useFit && withViews {
+		return fmt.Errorf("pair views require unweighted descriptors")
+	}
 	if len(chosen) > 0 {
-		if e := compareDescriptors(ref, labels, coeff, pixels, indices, chosen); e != nil {
+		if useFit {
+			if e := compareDescriptors(ref, labels, coeff, pixels, indices, chosen); e != nil {
+				return e
+			}
+			compareRegions(ref, labels, imgs, chosen)
+		} else if err := questionEvidence(ref, labels, pixels, indices, imgs, chosen, withViews); err != nil {
+			return err
+		}
+	}
+	if withViews {
+		views := make([]any, 0, 2*len(chosen))
+		for _, s := range chosen {
+			views = append(views, s.(observation)["views"].([]any)...)
+		}
+		if e := b.Set(ctx, "views", views); e != nil {
 			return e
 		}
-		compareRegions(ref, labels, imgs, chosen)
 	}
 	return b.Set(ctx, "selected", chosen)
 }

@@ -12,6 +12,7 @@ in:
   coefficients: any
 out:
   selected: any
+  views: any
 `},
 	"SelectPair": {Fn: SelectPair, Usage: `
 in:

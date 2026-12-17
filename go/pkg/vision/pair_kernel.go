@@ -89,66 +89,7 @@ func compareDescriptors(ref, labels, coeff, pixels []byte, indices []int, rows [
 	if rd.Len() != 0 {
 		return fmt.Errorf("unexpected trailing pair weights")
 	}
-	// Channel quantization uses the peak over a contiguous batch of 200.
-	// Keep each selected image in its original batch, even when it is the
-	// only sample in that batch routed to the second argument.
-	x := make([]descriptor, nref+len(rows))
-	names := make([]string, 205)
-	const batchSize = 200
-	type batchKey struct {
-		test  bool
-		start int
-	}
-	batches := []batchKey{}
-	for i := 0; i < nref; i += batchSize {
-		batches = append(batches, batchKey{false, i})
-	}
-	destinations := map[int]int{}
-	for j, i := range indices {
-		destinations[i] = nref + j
-		start := i / batchSize * batchSize
-		if j == 0 || indices[j-1] < start {
-			batches = append(batches, batchKey{true, start})
-		}
-	}
-	reviewParallel(len(batches), func(k int) {
-		key := batches[k]
-		src := ref
-		if key.test {
-			src = pixels
-		}
-		start := key.start
-		n := min(batchSize, len(src)/784-start)
-		batch := make([]codeblock.Image, n)
-		for j := range batch {
-			batch[j] = codeblock.Image(src[(start+j)*784:])
-		}
-		graph := make([][857]float32, n)
-		cols := map[string][]float64{}
-		space := codeblock.MeasureSpatial(batch, graph, cols)
-		keys := slices.Sorted(maps.Keys(cols))
-		if k == 0 {
-			copy(names, keys)
-		}
-		for j := range batch {
-			idx := start + j
-			if key.test {
-				dst, ok := destinations[idx]
-				if !ok {
-					continue
-				}
-				idx = dst
-			}
-			v := &x[idx]
-			for h := range space[j] {
-				copy(v[49*h:], space[j][h][:])
-			}
-			copy(v[3136:], graph[j][:])
-			for h, key := range keys {
-				v[3993+h] = float32(cols[key][j])
-			}
-		}
-	})
+	x, names := pairDescriptors(ref, pixels, indices)
 	measurePaths(x, names, groups, rows)
 	reviewParallel(len(x), func(i int) {
 		for j, v := range x[i] {
@@ -298,4 +239,69 @@ func measurePaths(x []descriptor, names []string, groups [10][]int, rows []any) 
 			}
 		})
 	}
+}
+
+func pairDescriptors(ref, pixels []byte, indices []int) ([]descriptor, []string) {
+	nref := len(ref) / 784
+	// Channel quantization uses the peak over a contiguous batch of 200.
+	// Keep each selected image in its original batch, even when it is the
+	// only sample in that batch routed to the second argument.
+	x := make([]descriptor, nref+len(indices))
+	names := make([]string, 205)
+	const batchSize = 200
+	type batchKey struct {
+		test  bool
+		start int
+	}
+	batches := []batchKey{}
+	for i := 0; i < nref; i += batchSize {
+		batches = append(batches, batchKey{false, i})
+	}
+	destinations := map[int]int{}
+	for j, i := range indices {
+		destinations[i] = nref + j
+		start := i / batchSize * batchSize
+		if j == 0 || indices[j-1] < start {
+			batches = append(batches, batchKey{true, start})
+		}
+	}
+	reviewParallel(len(batches), func(k int) {
+		key := batches[k]
+		src := ref
+		if key.test {
+			src = pixels
+		}
+		start := key.start
+		n := min(batchSize, len(src)/784-start)
+		batch := make([]codeblock.Image, n)
+		for j := range batch {
+			batch[j] = codeblock.Image(src[(start+j)*784:])
+		}
+		graph := make([][857]float32, n)
+		cols := map[string][]float64{}
+		space := codeblock.MeasureSpatial(batch, graph, cols)
+		keys := slices.Sorted(maps.Keys(cols))
+		if k == 0 {
+			copy(names, keys)
+		}
+		for j := range batch {
+			idx := start + j
+			if key.test {
+				dst, ok := destinations[idx]
+				if !ok {
+					continue
+				}
+				idx = dst
+			}
+			v := &x[idx]
+			for h := range space[j] {
+				copy(v[49*h:], space[j][h][:])
+			}
+			copy(v[3136:], graph[j][:])
+			for h, key := range keys {
+				v[3993+h] = float32(cols[key][j])
+			}
+		}
+	})
+	return x, names
 }

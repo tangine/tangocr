@@ -68,3 +68,76 @@ func TestPairInvalidFit(t *testing.T) {
 		t.Fatal("incomplete fit accepted")
 	}
 }
+
+func TestQuestionEvidence(t *testing.T) {
+	labels := make([]byte, 120)
+	ref := make([]byte, len(labels)*784)
+	for i := range labels {
+		labels[i] = byte(i % 10)
+		for y := 4; y < 24; y++ {
+			ref[i*784+28*y+7+int(labels[i])] = 255
+		}
+	}
+	for _, views := range []bool{true, false} {
+		var opts []any
+		for d := range 10 {
+			v := float64(d)
+			opts = append(opts, observation{"digit": int64(d), "raw": v, "half": v, "full": v, "aux-gap": -v, "joint-gap": v})
+		}
+		s := observation{"prediction": 8, "options": opts}
+		ctx := toulmin.NewContext()
+		b := toulmin.Backing{
+			toulmin.InSpec{Name: "samples", Value: []any{s}},
+			toulmin.InSpec{Name: "reference", Value: ref},
+			toulmin.InSpec{Name: "pixels", Value: ref[:784]},
+			toulmin.InSpec{Name: "labels", Value: labels},
+			toulmin.OutSpec{Name: "selected", Path: []string{"chosen"}},
+		}
+		if views {
+			b = append(b, toulmin.OutSpec{Name: "views", Path: []string{"flat"}})
+		}
+		if err := PairRanks(ctx, b); err != nil {
+			t.Fatal(err)
+		}
+		mark := func(v any) {
+			t.Helper()
+			if err := SelectPair(ctx, toulmin.Backing{toulmin.InSpec{Name: "sample", Value: v}}); err != nil {
+				t.Fatal(err)
+			}
+		}
+		mark(s)
+		if err := PairEvidence(ctx, b); err != nil {
+			t.Fatal(err)
+		}
+		chosen, _ := ctx.Get("chosen")
+		if len(chosen.([]any)) != 1 || s["direction"] != int64(98) || s["kernel"] != -1. || s["end-x"] == nil || s["skeleton"] == nil {
+			t.Fatal("missing pair evidence")
+		}
+		flat, ok := ctx.Get("flat")
+		if ok != views {
+			t.Fatal("wrong view mode")
+		}
+		if !views {
+			continue
+		}
+		vv := flat.([]any)
+		if len(vv) != 2 {
+			t.Fatal(len(vv))
+		}
+		a, c := vv[0].(observation), vv[1].(observation)
+		if a["mean"] != -1. || c["mean"] != 1. || a["joint-diff"] != -1. || c["bone-diff"] != s["skeleton"] || a["whole"] != -c["whole"].(float64) {
+			t.Fatal("wrong direction")
+		}
+		mark(a["shape"])
+		mark(a["supports"])
+		mark(c["claim"])
+		for _, m := range []any{c["other-shape"], s["against"], s["claim"]} {
+			if m.(observation)["selected"] != true {
+				t.Fatal("lost shared marker")
+			}
+		}
+		if len(s["supports"].(observation)) != 0 {
+			t.Fatal("leaked support")
+		}
+	}
+}
