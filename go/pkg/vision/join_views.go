@@ -86,5 +86,10 @@ func JoinViews(ctx toulmin.Context, b toulmin.Backing) error {
 			row["rotation-gap"] = 0.0
 		}
 	}
+	if b.Find("in:left") != nil || b.Find("in:right") != nil {
+		if err := reconstruction(ctx, b, labels, rows); err != nil {
+			return err
+		}
+	}
 	return b.Set(ctx, "samples", rows)
 }

@@ -48,6 +48,8 @@ in:
   full: any
   extra: any
   review: any
+  left: int64
+  right: int64
   reference: any
   pixels: any
   labels: any

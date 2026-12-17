@@ -124,6 +124,7 @@ func (e *reviewEvidence) measure(opt map[string]any, base [10]float64, d int) {
 		gap += e.rotation[j][alt] - e.rotation[j][d]
 	}
 	opt["runner"] = int64(alt)
+	opt["base-gap"] = (base[d] - base[alt]) / 3
 	opt["grid-votes"] = grids
 	opt["rotation-votes"] = rotations
 	opt["rotation-gap"] = gap / 3
