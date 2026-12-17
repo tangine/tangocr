@@ -9,20 +9,24 @@ type warpParams [51]float64 // two 5×5 displacement grids and one thickness adj
 var warpBasis = func() (w [784][16]struct {
 	index  int
 	weight float64
-}) { kernel := func(x float64) float64 {
-	x = math.Abs(x)
-	if x <= 1 {
-		return (1.25*x-2.25)*x*x + 1
+}) {
+	kernel := func(x float64) float64 {
+		x = math.Abs(x)
+		if x <= 1 {
+			return (1.25*x-2.25)*x*x + 1
+		}
+		return ((-.75*x+3.75)*x-6)*x + 3
 	}
-	return ((-.75*x+3.75)*x-6)*x + 3
-}; for i := range w {
-	x, y := float64(i%28)*4/27, float64(i/28)*4/27
-	for j := range 16 {
-		a, b := int(x)+j%4-1, int(y)+j/4-1
-		w[i][j].index = min(4, max(0, a)) + 5*min(4, max(0, b))
-		w[i][j].weight = kernel(x-float64(a)) * kernel(y-float64(b))
+	for i := range w {
+		x, y := float64(i%28)*4/27, float64(i/28)*4/27
+		for j := range 16 {
+			a, b := int(x)+j%4-1, int(y)+j/4-1
+			w[i][j].index = min(4, max(0, a)) + 5*min(4, max(0, b))
+			w[i][j].weight = kernel(x-float64(a)) * kernel(y-float64(b))
+		}
 	}
-}; return }()
+	return
+}()
 
 func (p *inkPlane) at(x, y int) float64 {
 	if uint(x) >= 28 || uint(y) >= 28 {
@@ -83,7 +87,7 @@ func penalty(p, g *warpParams) float64 {
 	return cost
 }
 
-type fitCost struct{ total, top float64 }
+type fitCost struct{ total, top, middle, bottom float64 }
 
 func warpLoss(src, goal *inkPlane, p *warpParams) (fitCost, warpParams) {
 	var residual, dx, dy, dt inkPlane
@@ -106,6 +110,12 @@ func warpLoss(src, goal *inkPlane, p *warpParams) (fitCost, warpParams) {
 	sm := blur(&residual)
 	back := blur(&sm)
 	for i, r := range residual {
+		if i >= 16*28 {
+			cost.bottom += r * r / 336
+		}
+		if i >= 9*28 && i < 19*28 {
+			cost.middle += r * r / 280
+		}
 		cost.total += (sm[i]*sm[i] + .4*r*r) / 784
 		if i < 392 {
 			cost.top += r * r / 392

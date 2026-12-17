@@ -83,9 +83,7 @@ func strokeVector(dst []float32, path []int, f *[784]localField) {
 	dst[52] = float32(slices.Max(y[:]) - y[16])
 }
 
-func linkedFeatures(img *Image, f *[784]localField) (out [857]float32) {
-	g := traceSkeleton(skeleton(img))
-	cost, strokes := g.strokes(f)
+func linkedFeatures(g skeletonGraph, cost float64, strokes [][]int, f *[784]localField) (out [857]float32) {
 	out[0], out[1], out[2] = float32(cost), float32(len(strokes)), float32(len(g.nodes))
 	for j, degree := range []int{1, 3} {
 		var count float32

@@ -3,6 +3,24 @@ package vision
 import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 var Funcs = toulmin.Registry{
+	"PairEvidence": {Fn: PairEvidence, Usage: `
+in:
+  samples: any
+  reference: any
+  labels: any
+  pixels: any
+  coefficients: any
+out:
+  selected: any
+`},
+	"SelectPair": {Fn: SelectPair, Usage: `
+in:
+  sample: any
+`},
+	"PairRanks": {Fn: PairRanks, Usage: `
+in:
+  samples: any
+`},
 	"GlobalRidgeSupport": {Fn: GlobalRidgeSupport, Usage: `
 in:
   reference: any
@@ -68,6 +86,7 @@ in:
   pixels: any
 out:
   features: any
+  trajectory: any
 `},
 	"Neighbors": {Fn: Neighbors, Usage: `
 in:

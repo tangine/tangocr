@@ -16,6 +16,9 @@ type exemplar struct {
 }
 
 func makeExemplar(img *codeblock.Image, index int) (e exemplar) {
+	return scaledExemplar(img, index, .7)
+}
+func scaledExemplar(img *codeblock.Image, index int, scale float64) (e exemplar) {
 	e.index = index
 	d := codeblock.MeasureDistortion(img)
 	if d.SigmaY == 0 {
@@ -25,7 +28,7 @@ func makeExemplar(img *codeblock.Image, index int) (e exemplar) {
 	for i, x := range img {
 		src[i] = float64(x) / 255
 	}
-	shear := .7 * d.Shear
+	shear := scale * d.Shear
 	sx := math.Sqrt(max(0, d.SigmaX*d.SigmaX-shear*(2*d.Shear-shear)*d.SigmaY*d.SigmaY))
 	sx = min(6, max(3, sx)) / 4.2
 	for i := range e.ink {
