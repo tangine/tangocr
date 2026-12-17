@@ -13,19 +13,24 @@ import (
 	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
+const (
+	spatialSize = 64 * 7 * 7
+	layeredSize = spatialSize + 857
+)
+
 type extraFit struct {
-	mean, sd   [595]float32
+	mean, sd   [layeredSize]float32
 	aux, joint [][10]float32
 }
 type extraVector struct {
-	aux [595]float32
+	aux [layeredSize]float32
 	hog [900]float32
 }
 type margins struct{ aux, joint [10]float64 }
 
 func readExtra(ref, labels, data []byte) (*extraFit, error) {
 	n := len(labels)
-	if n == 0 || len(ref) != 784*n || len(data) != 32+595*8+n*80 {
+	if n == 0 || len(ref) != 784*n || len(data) != 32+layeredSize*8+n*80 {
 		return nil, fmt.Errorf("inconsistent extra ridge data")
 	}
 	h := sha256.New()
@@ -62,16 +67,19 @@ func (m *extraFit) vectors(pixels []byte) []extraVector {
 				for i := range imgs {
 					copy(imgs[i][:], pixels[(start+i)*784:])
 				}
-				for i, h := range codeblock.Extract(imgs) {
+				graph := make([][857]float32, len(imgs))
+				space := codeblock.SpatialMaps(imgs, graph)
+				for i := range space {
 					v := &out[start+i]
-					d := codeblock.MeasureDistortion(&imgs[i])
-					copy(v.aux[:], h[:])
-					copy(v.aux[587:], []float32{float32(d.Width), float32(d.Height), float32(d.OffsetX), float32(d.OffsetY), float32(d.SigmaX), float32(d.SigmaY), float32(d.Shear), float32(d.TiltDegrees)})
+					for j := range space[i] {
+						copy(v.aux[49*j:], space[i][j][:])
+					}
+					copy(v.aux[spatialSize:], graph[i][:])
 					for j, x := range v.aux {
 						v.aux[j] = min(4, max(-4, (x-m.mean[j])/m.sd[j]))
 					}
-					scaleGroup(v.aux[:587], .98)
-					scaleGroup(v.aux[587:], .02)
+					normalizeGroup(v.aux[:spatialSize])
+					normalizeGroup(v.aux[spatialSize:])
 					for j := range 3 {
 						a := codeblock.NormalizedHistogram(&imgs[i], float64(j)/2)
 						copy(v.hog[j*300:], a[:])
@@ -84,8 +92,8 @@ func (m *extraFit) vectors(pixels []byte) []extraVector {
 	return out
 }
 
-func scaleGroup(x []float32, weight float64) {
-	k := float32(math.Sqrt(weight) / max(1e-12, math.Sqrt(innerProduct(x, x))))
+func normalizeGroup(x []float32) {
+	k := float32(1 / max(1e-12, math.Sqrt(innerProduct(x, x))))
 	for j := range x {
 		x[j] *= k
 	}
@@ -123,9 +131,10 @@ func (m *extraFit) measure(q *extraVector, train []extraVector) margins {
 	var aux, joint [10]float64
 	for i := range train {
 		t := &train[i]
-		a := innerProduct(q.aux[:], t.aux[:])
+		space := innerProduct(q.aux[:spatialSize], t.aux[:spatialSize])
+		graph := innerProduct(q.aux[spatialSize:], t.aux[spatialSize:])
 		h := innerProduct(q.hog[:], t.hog[:]) / 3
-		u, v := math.Exp(3*(a-1)), math.Exp(5*(.65*h+.35*a-1))
+		u, v := math.Exp(3*(.80*space+.20*graph-1)), math.Exp(5*(.598*h+.322*space+.08*graph-1))
 		for j := range 10 {
 			aux[j] += u * float64(m.aux[i][j])
 			joint[j] += v * float64(m.joint[i][j])
