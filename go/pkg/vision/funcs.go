@@ -3,6 +3,19 @@ package vision
 import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 var Funcs = toulmin.Registry{
+	"MeasureGlyph": {Fn: MeasureGlyph, Usage: `
+in:
+  pixels: any
+out:
+  metrics: any
+`},
+	"NormalizeGlyph": {Fn: NormalizeGlyph, Usage: `
+in:
+  pixels: any
+  adjustments: any
+out:
+  normalized: any
+`},
 	"PairEvidence": {Fn: PairEvidence, Usage: `
 in:
   samples: any
@@ -94,6 +107,26 @@ in:
   pixels: any
 out:
   samples: any
+`},
+	"MeasureStrokes": {Fn: MeasureStrokes, Usage: `
+in:
+  pixels: any
+out:
+  samples: any
+`},
+	"Rises": {Fn: Rises, Usage: `
+in:
+  value: any
+  minus: any
+  low: any
+  high: any
+`},
+	"Falls": {Fn: Falls, Usage: `
+in:
+  value: any
+  minus: any
+  low: any
+  high: any
 `},
 	"Neighbors": {Fn: Neighbors, Usage: `
 in:
