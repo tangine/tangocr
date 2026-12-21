@@ -47,6 +47,10 @@ cd tangocr/go
 GOWORK=auto tango check md ../tango/ocrdemo
 ```
 
+## Contributors
+
+[Park Jun Woo](https://github.com/park-jun-woo) leads design and development. [OpenAI Codex](https://github.com/codex) contributed to the implementation and documentation.
+
 ## License
 
 [MIT](LICENSE). See [NOTICE](NOTICE) for dependency attribution.
