@@ -1,10 +1,10 @@
 # tangocr
 
-Go image measurements and TANGO functions for handwritten digits. For an end-to-end classifier with rules, dataset layout and evaluation results, see [toulminhq/mnist](https://github.com/toulminhq/mnist).
+손글씨 숫자의 특징을 측정하는 Go 및 TANGO 함수입니다. 분류 규칙과 데이터셋 구조, 평가 결과는 [toulminhq/mnist](https://github.com/toulminhq/mnist)에서 확인할 수 있습니다.
 
-## Extract features
+## 특징 추출
 
-[codeblock.Image](go/pkg/codeblock/types.go) stores a 28 × 28 image as 784 row-major bytes with white strokes on a black background. Given an image slice, [Extract](go/pkg/codeblock/extract.go) returns one 587-component vector per image.
+[codeblock.Image](go/pkg/codeblock/types.go)는 검은 바탕에 흰 획으로 그린 28 × 28 이미지를 행 우선 순서로 784바이트에 저장합니다. 이미지 슬라이스를 [Extract](go/pkg/codeblock/extract.go)에 전달하면 이미지마다 587차원 벡터를 반환합니다.
 
 ```go
 import "github.com/toulminhq/tangocr/go/pkg/codeblock"
@@ -14,15 +14,15 @@ func features(pixels [784]byte) codeblock.Features {
 }
 ```
 
-The snippet illustrates the input shape. Some channels depend on the other images in a batch. To reproduce the original scaling, keep dataset order and use consecutive batches of 200. For the larger observation set used by the MNIST system, follow its [ranking code](https://github.com/toulminhq/mnist/blob/main/pkg/dataset/rank_digits.go) and [MeasureStrokes](go/pkg/vision/strokes.go).
+위 예제는 입력 형식을 보여줍니다. 일부 채널은 같은 배치의 다른 이미지에 영향을 받습니다. 원래의 스케일을 재현하려면 데이터셋 순서를 지켜 연속된 200장씩 처리하세요. MNIST 시스템의 더 넓은 관측 범위는 [순위 계산 코드](https://github.com/toulminhq/mnist/blob/main/pkg/dataset/rank_digits.go)와 [MeasureStrokes](go/pkg/vision/strokes.go)를 참조하세요.
 
-## Review a close call
+## 경합 검토
 
-[Review.tango.md](tango/ocrdemo/Review.tango.md) starts with a prediction and ten scored options per sample. It ranks candidates using the mean of three views and marks a sample for review when the top two are within 0.05 and include the current prediction. This workflow sets `selected` and leaves the prediction unchanged. [vision.Funcs](go/pkg/vision/funcs.go) lists the registered functions and their inputs. The repository includes other experimental scoring functions. Each application selects which ones to invoke.
+[Review.tango.md](tango/ocrdemo/Review.tango.md)는 표본별 예측과 후보 10개의 점수를 받습니다. 세 관점의 평균으로 순위를 매기고, 상위 두 후보의 차이가 0.05 이내이며 그중 하나가 현재 예측일 때 `selected`를 설정해 검토 대상으로 표시합니다. 예측은 유지합니다. 등록 함수와 입력은 [vision.Funcs](go/pkg/vision/funcs.go)에 있습니다. 다른 실험용 점수 함수도 제공하며 앱에서 사용할 함수를 선택합니다.
 
-## Run the Go tests
+## Go 테스트
 
-Use Go 1.27.5 and Git. Start in an empty directory. The [module](go/go.mod) resolves Toulmin through a local replacement, so keep the two repositories side by side.
+Go 1.27.5와 Git을 준비하고 빈 디렉터리에서 시작합니다. [모듈](go/go.mod)이 로컬 경로로 Toulmin을 참조하므로 두 저장소를 나란히 둡니다.
 
 ```sh
 git clone https://github.com/toulminhq/toulmin.git
@@ -31,11 +31,11 @@ cd tangocr/go
 GOWORK=off go test ./...
 ```
 
-When importing `github.com/toulminhq/tangocr/go` from another module, include both Go modules in your workspace. Dependency modules' local replacements do not propagate to the importing module.
+다른 모듈에서 `github.com/toulminhq/tangocr/go`를 가져올 때는 두 Go 모듈을 모두 워크스페이스에 포함하세요. 의존 모듈의 로컬 replace 설정은 상위 모듈에 전파되지 않습니다.
 
-## Check the TANGO examples
+## TANGO 예제 검사
 
-Install the [TANGO CLI](https://github.com/toulminhq/tango) and ensure `tango` is on PATH. Continue from the previous directory. The following commands create a shared workspace in the checkout parent. For an existing workspace, use `go work use` instead of `go work init` and add only missing modules.
+[TANGO CLI](https://github.com/toulminhq/tango)를 설치하고 `tango`를 PATH에 추가합니다. 앞서 사용한 디렉터리에서 아래 명령으로 저장소들의 상위 폴더에 공유 워크스페이스를 만듭니다. 기존 워크스페이스라면 `go work init` 대신 `go work use`로 빠진 모듈만 추가합니다.
 
 ```sh
 cd ../..
@@ -47,10 +47,10 @@ cd tangocr/go
 GOWORK=auto tango check md ../tango/ocrdemo
 ```
 
-## Contributors
+## 기여자
 
-[Park Jun Woo](https://github.com/park-jun-woo) leads design and development. [OpenAI Codex](https://github.com/codex) contributed to the implementation and documentation.
+[박준우](https://github.com/park-jun-woo)가 설계와 개발을 이끌고 [OpenAI Codex](https://github.com/codex)가 구현과 문서 작성에 참여했습니다.
 
-## License
+## 라이선스
 
-[MIT](LICENSE). See [NOTICE](NOTICE) for dependency attribution.
+[MIT](LICENSE). 의존성 관련 고지는 [NOTICE](NOTICE)를 참조하세요.
