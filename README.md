@@ -1,5 +1,7 @@
 # tangocr
 
+[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/toulminhq/tangocr/releases)
+
 손글씨 숫자의 특징을 측정하는 Go 및 TANGO 함수입니다. 분류 규칙과 데이터셋 구조, 평가 결과는 [toulminhq/mnist](https://github.com/toulminhq/mnist)에서 확인할 수 있습니다.
 
 ## 특징 추출
