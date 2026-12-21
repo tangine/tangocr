@@ -1,0 +1,80 @@
+tangocr
+Copyright (c) 2026 park-jun-woo
+
+This product is licensed under the MIT License. See the LICENSE file for the
+full license text.
+
+================================================================================
+Go module dependencies and acknowledgments
+================================================================================
+
+--------------------------------------------------------------------------------
+Go (module: github.com/toulminhq/tangocr/go)
+--------------------------------------------------------------------------------
+The following modules are imported directly by the library code.
+Their transitive dependencies are distributed under their own licenses.
+
+* github.com/toulminhq/toulmin/go  (toulmin engine core)
+    License:     MIT
+    Copyright:   Copyright (c) 2026 park-jun-woo
+    URL:         https://github.com/toulminhq/toulmin
+
+
+Indirect dependency used by Toulmin
+-----------------------------------
+go.yaml.in/yaml/v3 v3.0.6
+https://github.com/yaml/go-yaml
+The upstream LICENSE identifies MIT-covered libyaml ports (Kirill Simonov,
+2006-2010 and 2006-2011) and Apache-2.0 files (Canonical Ltd, 2011-2019).
+The upstream NOTICE follows.
+
+Copyright 2011-2016 Canonical Ltd.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Scope
+-----
+This inventory describes source dependencies. It does not inventory all
+transitive modules or separately installed tools. For binaries, inspect
+the modules actually linked with go version -m and retain the applicable
+upstream licenses and notices.
+
+
+Indirect dependency used by Toulmin
+-----------------------------------
+go.yaml.in/yaml/v3 v3.0.6
+https://github.com/yaml/go-yaml
+The upstream LICENSE identifies MIT-covered libyaml ports (Kirill Simonov,
+2006-2010 and 2006-2011) and Apache-2.0 files (Canonical Ltd, 2011-2019).
+The upstream NOTICE follows.
+
+Copyright 2011-2016 Canonical Ltd.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Scope
+-----
+This inventory describes source dependencies. It does not inventory all
+transitive modules or separately installed tools. For binaries, inspect
+the modules actually linked with go version -m and retain the applicable
+upstream licenses and notices.
