@@ -20,7 +20,7 @@ Their transitive dependencies are distributed under their own licenses.
     URL:         https://github.com/tangine/tangine
 
 
-Indirect dependency used by Toulmin
+Indirect dependency used by Tangine
 -----------------------------------
 go.yaml.in/yaml/v3 v3.0.6
 https://github.com/yaml/go-yaml
@@ -50,7 +50,7 @@ the modules actually linked with go version -m and retain the applicable
 upstream licenses and notices.
 
 
-Indirect dependency used by Toulmin
+Indirect dependency used by Tangine
 -----------------------------------
 go.yaml.in/yaml/v3 v3.0.6
 https://github.com/yaml/go-yaml
