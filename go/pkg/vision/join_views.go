@@ -3,26 +3,26 @@ package vision
 import (
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // JoinViews aligns three independent measurements by image and label.
 // Missing neighbors have weight zero. Include every observed training
 // label in the comparisons, even when all three weights are zero.
-func JoinViews(ctx toulmin.Context, b toulmin.Backing) error {
-	raw, err := toulmin.Arg[support](ctx, b, "raw")
+func JoinViews(ctx tangine.Context, b tangine.Backing) error {
+	raw, err := tangine.Arg[support](ctx, b, "raw")
 	if err != nil {
 		return err
 	}
-	half, err := toulmin.Arg[support](ctx, b, "half")
+	half, err := tangine.Arg[support](ctx, b, "half")
 	if err != nil {
 		return err
 	}
-	full, err := toulmin.Arg[support](ctx, b, "full")
+	full, err := tangine.Arg[support](ctx, b, "full")
 	if err != nil {
 		return err
 	}
-	labels, err := toulmin.Arg[[]byte](ctx, b, "labels")
+	labels, err := tangine.Arg[[]byte](ctx, b, "labels")
 	if err != nil {
 		return err
 	}

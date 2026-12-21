@@ -9,15 +9,15 @@ Go module dependencies and acknowledgments
 ================================================================================
 
 --------------------------------------------------------------------------------
-Go (module: github.com/toulminhq/tangocr/go)
+Go (module: github.com/tangine/tangocr/go)
 --------------------------------------------------------------------------------
 The following modules are imported directly by the library code.
 Their transitive dependencies are distributed under their own licenses.
 
-* github.com/toulminhq/toulmin/go  (toulmin engine core)
+* github.com/tangine/tangine/go  (tangine engine core)
     License:     MIT
     Copyright:   Copyright (c) 2026 park-jun-woo
-    URL:         https://github.com/toulminhq/toulmin
+    URL:         https://github.com/tangine/tangine
 
 
 Indirect dependency used by Toulmin

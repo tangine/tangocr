@@ -3,13 +3,13 @@ package vision
 import (
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // Alternatives exposes the full set for comparisons and its nonzero subset
 // for iteration. A label with zero support cannot beat any other label.
-func Alternatives(ctx toulmin.Context, b toulmin.Backing) error {
-	rows, err := toulmin.Arg[[]any](ctx, b, "options")
+func Alternatives(ctx tangine.Context, b tangine.Backing) error {
+	rows, err := tangine.Arg[[]any](ctx, b, "options")
 	if err != nil {
 		return err
 	}

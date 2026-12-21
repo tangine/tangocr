@@ -3,13 +3,13 @@ package vision
 import (
 	"math"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // graded places value between low and high as a share from 0 to 1. With the
 // optional minus it places the difference value - minus instead.
 // A missing or non-numeric input, or low not below high, reports false.
-func graded(ctx toulmin.Context, b toulmin.Backing) (float64, bool) {
+func graded(ctx tangine.Context, b tangine.Backing) (float64, bool) {
 	var in [4]float64
 	for i, name := range [4]string{"value", "low", "high", "minus"} {
 		v, found := b.Get(ctx, name)
@@ -33,7 +33,7 @@ func graded(ctx toulmin.Context, b toulmin.Backing) (float64, bool) {
 
 // Rises holds fully when value reaches high and not at all at or below low.
 // Between the two the verdict grows linearly from -1 to +1.
-func Rises(ctx toulmin.Context, b toulmin.Backing) (float64, any) {
+func Rises(ctx tangine.Context, b tangine.Backing) (float64, any) {
 	share, ok := graded(ctx, b)
 	if !ok {
 		return -1, nil
@@ -43,7 +43,7 @@ func Rises(ctx toulmin.Context, b toulmin.Backing) (float64, any) {
 
 // Falls holds fully at or below low and not at all when value reaches high.
 // Between the two the verdict falls linearly from +1 to -1.
-func Falls(ctx toulmin.Context, b toulmin.Backing) (float64, any) {
+func Falls(ctx tangine.Context, b tangine.Backing) (float64, any) {
 	share, ok := graded(ctx, b)
 	if !ok {
 		return -1, nil

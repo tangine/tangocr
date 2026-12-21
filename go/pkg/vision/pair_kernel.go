@@ -5,7 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/binary"
 	"fmt"
-	"github.com/toulminhq/tangocr/go/pkg/codeblock"
+	"github.com/tangine/tangocr/go/pkg/codeblock"
 	"maps"
 	"math"
 	"slices"

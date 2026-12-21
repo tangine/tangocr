@@ -9,22 +9,22 @@ import (
 	"runtime"
 	"sync"
 
-	"github.com/toulminhq/tangocr/go/pkg/codeblock"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangocr/go/pkg/codeblock"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 type reviewEvidence struct{ grid, rotation [3][10]float64 }
 
-func reviewScores(ctx toulmin.Context, b toulmin.Backing, labels []byte, n int) ([]reviewEvidence, error) {
-	ref, err := toulmin.Arg[[]byte](ctx, b, "reference")
+func reviewScores(ctx tangine.Context, b tangine.Backing, labels []byte, n int) ([]reviewEvidence, error) {
+	ref, err := tangine.Arg[[]byte](ctx, b, "reference")
 	if err != nil {
 		return nil, err
 	}
-	pixels, err := toulmin.Arg[[]byte](ctx, b, "pixels")
+	pixels, err := tangine.Arg[[]byte](ctx, b, "pixels")
 	if err != nil {
 		return nil, err
 	}
-	data, err := toulmin.Arg[[]byte](ctx, b, "review")
+	data, err := tangine.Arg[[]byte](ctx, b, "review")
 	if err != nil {
 		return nil, err
 	}

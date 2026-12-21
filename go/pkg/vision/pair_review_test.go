@@ -1,7 +1,7 @@
 package vision
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"testing"
 )
 
@@ -12,10 +12,10 @@ func TestPairRanks(t *testing.T) {
 		options = append(options, observation{"digit": int64(d), "raw": v, "half": v, "full": v, "joint-gap": -v})
 	}
 	sample := observation{"options": options, "prediction": 8, "selected": true}
-	b := toulmin.Backing{toulmin.InSpec{Name: "samples", Value: []any{sample}}}
+	b := tangine.Backing{tangine.InSpec{Name: "samples", Value: []any{sample}}}
 	rank := func() {
 		t.Helper()
-		if err := PairRanks(toulmin.NewContext(), b); err != nil {
+		if err := PairRanks(tangine.NewContext(), b); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -42,7 +42,7 @@ func TestPairRanks(t *testing.T) {
 	}
 	sample["selected"] = true
 	options[1] = options[0]
-	if PairRanks(toulmin.NewContext(), b) == nil {
+	if PairRanks(tangine.NewContext(), b) == nil {
 		t.Fatal("duplicate label")
 	}
 	if sample["selected"] != true {
@@ -96,23 +96,23 @@ func TestQuestionEvidence(t *testing.T) {
 			opts = append(opts, observation{"digit": int64(d), "raw": v, "half": v, "full": v, "aux-gap": -v, "joint-gap": v})
 		}
 		s := observation{"prediction": 8, "options": opts}
-		ctx := toulmin.NewContext()
-		b := toulmin.Backing{
-			toulmin.InSpec{Name: "samples", Value: []any{s}},
-			toulmin.InSpec{Name: "reference", Value: ref},
-			toulmin.InSpec{Name: "pixels", Value: ref[:784]},
-			toulmin.InSpec{Name: "labels", Value: labels},
-			toulmin.OutSpec{Name: "selected", Path: []string{"chosen"}},
+		ctx := tangine.NewContext()
+		b := tangine.Backing{
+			tangine.InSpec{Name: "samples", Value: []any{s}},
+			tangine.InSpec{Name: "reference", Value: ref},
+			tangine.InSpec{Name: "pixels", Value: ref[:784]},
+			tangine.InSpec{Name: "labels", Value: labels},
+			tangine.OutSpec{Name: "selected", Path: []string{"chosen"}},
 		}
 		if views {
-			b = append(b, toulmin.OutSpec{Name: "views", Path: []string{"flat"}})
+			b = append(b, tangine.OutSpec{Name: "views", Path: []string{"flat"}})
 		}
 		if err := PairRanks(ctx, b); err != nil {
 			t.Fatal(err)
 		}
 		mark := func(v any) {
 			t.Helper()
-			if err := SelectPair(ctx, toulmin.Backing{toulmin.InSpec{Name: "sample", Value: v}}); err != nil {
+			if err := SelectPair(ctx, tangine.Backing{tangine.InSpec{Name: "sample", Value: v}}); err != nil {
 				t.Fatal(err)
 			}
 		}

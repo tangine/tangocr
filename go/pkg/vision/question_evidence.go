@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/toulminhq/tangocr/go/pkg/codeblock"
+	"github.com/tangine/tangocr/go/pkg/codeblock"
 )
 
 // The no-fit path compares both candidates against the same reference set.

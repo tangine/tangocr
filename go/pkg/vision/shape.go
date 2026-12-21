@@ -7,8 +7,8 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/toulminhq/tangocr/go/pkg/codeblock"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangocr/go/pkg/codeblock"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // Distances are in original pixels. A loop must enclose at least minLoopArea.
@@ -25,8 +25,8 @@ type point struct{ x, y float64 }
 // image: free ends, closed loops, band extents and turning of the main path.
 // It only measures. Positions are fractions of the skeleton box with the
 // origin at the top left; a missing end or loop is reported as -1.
-func MeasureShape(ctx toulmin.Context, b toulmin.Backing) error {
-	raw, err := toulmin.Arg[[]byte](ctx, b, "pixels")
+func MeasureShape(ctx tangine.Context, b tangine.Backing) error {
+	raw, err := tangine.Arg[[]byte](ctx, b, "pixels")
 	if err != nil {
 		return err
 	}

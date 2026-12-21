@@ -9,30 +9,30 @@ import (
 	"runtime"
 	"sync"
 
-	"github.com/toulminhq/tangocr/go/pkg/codeblock"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangocr/go/pkg/codeblock"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // GlobalRidgeSupport evaluates all reference strokes against precomputed
 // coefficients for the normalized histogram kernel exp(6*(dot-1)).
-func GlobalRidgeSupport(ctx toulmin.Context, b toulmin.Backing) error {
-	ref, err := toulmin.Arg[[]byte](ctx, b, "reference")
+func GlobalRidgeSupport(ctx tangine.Context, b tangine.Backing) error {
+	ref, err := tangine.Arg[[]byte](ctx, b, "reference")
 	if err != nil {
 		return err
 	}
-	labels, err := toulmin.Arg[[]byte](ctx, b, "labels")
+	labels, err := tangine.Arg[[]byte](ctx, b, "labels")
 	if err != nil {
 		return err
 	}
-	query, err := toulmin.Arg[[]byte](ctx, b, "pixels")
+	query, err := tangine.Arg[[]byte](ctx, b, "pixels")
 	if err != nil {
 		return err
 	}
-	percent, err := toulmin.Arg[int64](ctx, b, "deskew")
+	percent, err := tangine.Arg[int64](ctx, b, "deskew")
 	if err != nil {
 		return err
 	}
-	data, err := toulmin.Arg[[]byte](ctx, b, "coefficients")
+	data, err := tangine.Arg[[]byte](ctx, b, "coefficients")
 	if err != nil {
 		return err
 	}

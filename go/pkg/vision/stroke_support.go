@@ -2,41 +2,41 @@ package vision
 
 import (
 	"fmt"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // StrokeSupport measures label frequencies weighted by stroke similarity.
 // No test label is accepted. The workflow supplies the observation settings.
-func StrokeSupport(ctx toulmin.Context, b toulmin.Backing) error {
+func StrokeSupport(ctx tangine.Context, b tangine.Backing) error {
 	return readSupport(ctx, b, false)
 }
 
 // RidgeSupport compares size-normalized strokes using local kernel regression.
-func RidgeSupport(ctx toulmin.Context, b toulmin.Backing) error {
+func RidgeSupport(ctx tangine.Context, b tangine.Backing) error {
 	return readSupport(ctx, b, true)
 }
-func readSupport(ctx toulmin.Context, b toulmin.Backing, ridge bool) error {
-	train, err := toulmin.Arg[[]byte](ctx, b, "reference")
+func readSupport(ctx tangine.Context, b tangine.Backing, ridge bool) error {
+	train, err := tangine.Arg[[]byte](ctx, b, "reference")
 	if err != nil {
 		return err
 	}
-	labels, err := toulmin.Arg[[]byte](ctx, b, "labels")
+	labels, err := tangine.Arg[[]byte](ctx, b, "labels")
 	if err != nil {
 		return err
 	}
-	query, err := toulmin.Arg[[]byte](ctx, b, "pixels")
+	query, err := tangine.Arg[[]byte](ctx, b, "pixels")
 	if err != nil {
 		return err
 	}
-	k, err := toulmin.Arg[int64](ctx, b, "count")
+	k, err := tangine.Arg[int64](ctx, b, "count")
 	if err != nil {
 		return err
 	}
-	percent, err := toulmin.Arg[int64](ctx, b, "deskew")
+	percent, err := tangine.Arg[int64](ctx, b, "deskew")
 	if err != nil {
 		return err
 	}
-	decay, err := toulmin.Arg[int64](ctx, b, "decay")
+	decay, err := tangine.Arg[int64](ctx, b, "decay")
 	if err != nil {
 		return err
 	}

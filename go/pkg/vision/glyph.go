@@ -2,15 +2,15 @@ package vision
 
 import (
 	"fmt"
-	"github.com/toulminhq/tangocr/go/pkg/codeblock"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangocr/go/pkg/codeblock"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"math"
 )
 
 // MeasureGlyph measures one 28x28 grayscale glyph. Width is estimated by
 // twice the ink mass divided by total horizontal and vertical variation.
-func MeasureGlyph(ctx toulmin.Context, b toulmin.Backing) error {
-	raw, err := toulmin.Arg[[]byte](ctx, b, "pixels")
+func MeasureGlyph(ctx tangine.Context, b tangine.Backing) error {
+	raw, err := tangine.Arg[[]byte](ctx, b, "pixels")
 	if err != nil {
 		return err
 	}

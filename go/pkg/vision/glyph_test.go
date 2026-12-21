@@ -2,7 +2,7 @@ package vision
 
 import (
 	"bytes"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"math"
 	"testing"
 )
@@ -15,8 +15,8 @@ func TestGlyphAdjustments(t *testing.T) {
 	original := bytes.Clone(raw)
 	apply := func(cfg map[string]float64) []byte {
 		t.Helper()
-		ctx := toulmin.NewContext()
-		if err := NormalizeGlyph(ctx, toulmin.Backing{toulmin.InSpec{Name: "pixels", Value: raw}, toulmin.InSpec{Name: "adjustments", Value: cfg}, toulmin.OutSpec{Name: "normalized", Path: []string{"out"}}}); err != nil {
+		ctx := tangine.NewContext()
+		if err := NormalizeGlyph(ctx, tangine.Backing{tangine.InSpec{Name: "pixels", Value: raw}, tangine.InSpec{Name: "adjustments", Value: cfg}, tangine.OutSpec{Name: "normalized", Path: []string{"out"}}}); err != nil {
 			t.Fatal(err)
 		}
 		v, _ := ctx.Get("out")
@@ -24,8 +24,8 @@ func TestGlyphAdjustments(t *testing.T) {
 	}
 	metric := func(x []byte) map[string]float64 {
 		t.Helper()
-		ctx := toulmin.NewContext()
-		if err := MeasureGlyph(ctx, toulmin.Backing{toulmin.InSpec{Name: "pixels", Value: x}, toulmin.OutSpec{Name: "metrics", Path: []string{"m"}}}); err != nil {
+		ctx := tangine.NewContext()
+		if err := MeasureGlyph(ctx, tangine.Backing{tangine.InSpec{Name: "pixels", Value: x}, tangine.OutSpec{Name: "metrics", Path: []string{"m"}}}); err != nil {
 			t.Fatal(err)
 		}
 		v, _ := ctx.Get("m")
@@ -53,7 +53,7 @@ func TestGlyphAdjustments(t *testing.T) {
 		t.Fatal("mutated input")
 	}
 	for _, cfg := range []map[string]float64{{"scale": 0}, {"shear": math.NaN()}, {"stroke": 2}, {"typo": 1}} {
-		if NormalizeGlyph(toulmin.NewContext(), toulmin.Backing{toulmin.InSpec{Name: "pixels", Value: raw}, toulmin.InSpec{Name: "adjustments", Value: cfg}, toulmin.OutSpec{Name: "normalized", Path: []string{"out"}}}) == nil {
+		if NormalizeGlyph(tangine.NewContext(), tangine.Backing{tangine.InSpec{Name: "pixels", Value: raw}, tangine.InSpec{Name: "adjustments", Value: cfg}, tangine.OutSpec{Name: "normalized", Path: []string{"out"}}}) == nil {
 			t.Fatal(cfg)
 		}
 	}

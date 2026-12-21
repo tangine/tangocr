@@ -2,7 +2,7 @@ package vision
 
 import (
 	"fmt"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"runtime"
 	"strconv"
 	"sync"
@@ -10,20 +10,20 @@ import (
 
 // Neighbors measures support, without choosing a winning label.
 // Use the 256 pooled spatial features, retaining their relative intensities.
-func Neighbors(ctx toulmin.Context, b toulmin.Backing) error {
-	train, err := toulmin.Arg[[][587]float32](ctx, b, "reference")
+func Neighbors(ctx tangine.Context, b tangine.Backing) error {
+	train, err := tangine.Arg[[][587]float32](ctx, b, "reference")
 	if err != nil {
 		return err
 	}
-	query, err := toulmin.Arg[[][587]float32](ctx, b, "features")
+	query, err := tangine.Arg[[][587]float32](ctx, b, "features")
 	if err != nil {
 		return err
 	}
-	labels, err := toulmin.Arg[[]byte](ctx, b, "labels")
+	labels, err := tangine.Arg[[]byte](ctx, b, "labels")
 	if err != nil {
 		return err
 	}
-	k, err := toulmin.Arg[int64](ctx, b, "count")
+	k, err := tangine.Arg[int64](ctx, b, "count")
 	if err != nil {
 		return err
 	}

@@ -1,7 +1,7 @@
 package vision
 
 import (
-	"github.com/toulminhq/tangocr/go/pkg/codeblock"
+	"github.com/tangine/tangocr/go/pkg/codeblock"
 	"math"
 	"sort"
 )

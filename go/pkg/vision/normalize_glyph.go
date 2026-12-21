@@ -2,20 +2,20 @@ package vision
 
 import (
 	"fmt"
-	"github.com/toulminhq/tangocr/go/pkg/codeblock"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangocr/go/pkg/codeblock"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"math"
 )
 
 // NormalizeGlyph applies caller-selected corrections to a copy. Missing keys
 // are identity. Shear and center are fractions, scale is a magnification,
 // rotation is in degrees, stroke is a signed fractional morphology step.
-func NormalizeGlyph(ctx toulmin.Context, b toulmin.Backing) error {
-	raw, err := toulmin.Arg[[]byte](ctx, b, "pixels")
+func NormalizeGlyph(ctx tangine.Context, b tangine.Backing) error {
+	raw, err := tangine.Arg[[]byte](ctx, b, "pixels")
 	if err != nil {
 		return err
 	}
-	cfg, err := toulmin.Arg[map[string]float64](ctx, b, "adjustments")
+	cfg, err := tangine.Arg[map[string]float64](ctx, b, "adjustments")
 	if err != nil {
 		return err
 	}

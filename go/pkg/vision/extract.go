@@ -2,14 +2,14 @@ package vision
 
 import (
 	"fmt"
-	"github.com/toulminhq/tangocr/go/pkg/codeblock"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangocr/go/pkg/codeblock"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"runtime"
 	"sync"
 )
 
-func Extract(ctx toulmin.Context, b toulmin.Backing) error {
-	raw, err := toulmin.Arg[[]byte](ctx, b, "pixels")
+func Extract(ctx tangine.Context, b tangine.Backing) error {
+	raw, err := tangine.Arg[[]byte](ctx, b, "pixels")
 	if err != nil {
 		return err
 	}

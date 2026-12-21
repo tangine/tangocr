@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestReconstructionPair(t *testing.T) {
@@ -24,11 +24,11 @@ func TestReconstructionPair(t *testing.T) {
 		}
 	}
 	opts := []any{map[string]any{"digit": int64(4), "runner": int64(9)}, map[string]any{"digit": int64(9), "runner": int64(4)}}
-	b := toulmin.Backing{
-		toulmin.InSpec{Name: "left", Value: int64(4)}, toulmin.InSpec{Name: "right", Value: int64(9)},
-		toulmin.InSpec{Name: "reference", Value: ref}, toulmin.InSpec{Name: "pixels", Value: ref[:784]},
+	b := tangine.Backing{
+		tangine.InSpec{Name: "left", Value: int64(4)}, tangine.InSpec{Name: "right", Value: int64(9)},
+		tangine.InSpec{Name: "reference", Value: ref}, tangine.InSpec{Name: "pixels", Value: ref[:784]},
 	}
-	if err := reconstruction(toulmin.NewContext(), b, labels, []any{map[string]any{"options": opts}}); err != nil {
+	if err := reconstruction(tangine.NewContext(), b, labels, []any{map[string]any{"options": opts}}); err != nil {
 		t.Fatal(err)
 	}
 	for i, o := range opts {

@@ -5,8 +5,8 @@ import (
 	"math"
 	"sort"
 
-	"github.com/toulminhq/tangocr/go/pkg/codeblock"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangocr/go/pkg/codeblock"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 type exemplar struct {
@@ -91,23 +91,23 @@ func (a explanation) compare(b explanation, opt map[string]any) {
 	opt["upper-advantage"] = ratio(a.upper, b.upper)
 }
 
-func reconstruction(ctx toulmin.Context, b toulmin.Backing, labels []byte, rows []any) error {
-	left, err := toulmin.Arg[int64](ctx, b, "left")
+func reconstruction(ctx tangine.Context, b tangine.Backing, labels []byte, rows []any) error {
+	left, err := tangine.Arg[int64](ctx, b, "left")
 	if err != nil {
 		return err
 	}
-	right, err := toulmin.Arg[int64](ctx, b, "right")
+	right, err := tangine.Arg[int64](ctx, b, "right")
 	if err != nil {
 		return err
 	}
 	if left == right || left < 0 || left > 9 || right < 0 || right > 9 {
 		return fmt.Errorf("invalid reconstruction pair")
 	}
-	ref, err := toulmin.Arg[[]byte](ctx, b, "reference")
+	ref, err := tangine.Arg[[]byte](ctx, b, "reference")
 	if err != nil {
 		return err
 	}
-	pixels, err := toulmin.Arg[[]byte](ctx, b, "pixels")
+	pixels, err := tangine.Arg[[]byte](ctx, b, "pixels")
 	if err != nil {
 		return err
 	}

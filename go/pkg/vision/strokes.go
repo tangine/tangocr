@@ -7,8 +7,8 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/toulminhq/tangocr/go/pkg/codeblock"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangocr/go/pkg/codeblock"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // A hole is counted on a half-pixel grid from holeCells empty cells.
@@ -24,8 +24,8 @@ const (
 // the third and fourth paths, and it only measures. Positions are fractions of the box around both paths with the
 // origin at the top left. A missing value is -1. An image without a path
 // reports only the two counts.
-func MeasureStrokes(ctx toulmin.Context, b toulmin.Backing) error {
-	raw, err := toulmin.Arg[[]byte](ctx, b, "pixels")
+func MeasureStrokes(ctx tangine.Context, b tangine.Backing) error {
+	raw, err := tangine.Arg[[]byte](ctx, b, "pixels")
 	if err != nil {
 		return err
 	}

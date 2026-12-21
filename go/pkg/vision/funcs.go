@@ -1,8 +1,8 @@
 package vision
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-var Funcs = toulmin.Registry{
+var Funcs = tangine.Registry{
 	"MeasureGlyph": {Fn: MeasureGlyph, Usage: `
 in:
   pixels: any

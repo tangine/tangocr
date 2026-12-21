@@ -2,8 +2,8 @@ package vision
 
 import (
 	"fmt"
-	"github.com/toulminhq/tangocr/go/pkg/codeblock"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangocr/go/pkg/codeblock"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"math"
 	"sort"
 )
@@ -11,8 +11,8 @@ import (
 type observation = map[string]any
 
 // PairRanks records the two leading labels and the separation from third place.
-func PairRanks(ctx toulmin.Context, b toulmin.Backing) error {
-	rows, e := toulmin.Arg[[]any](ctx, b, "samples")
+func PairRanks(ctx tangine.Context, b tangine.Backing) error {
+	rows, e := tangine.Arg[[]any](ctx, b, "samples")
 	if e != nil {
 		return e
 	}
@@ -75,9 +75,9 @@ func PairRanks(ctx toulmin.Context, b toulmin.Backing) error {
 	return nil
 }
 
-// SelectPair marks a TANGO-selected sample for batched measurement.
-func SelectPair(ctx toulmin.Context, b toulmin.Backing) error {
-	s, e := toulmin.Arg[observation](ctx, b, "sample")
+// SelectPair marks a TANGDOWN-selected sample for batched measurement.
+func SelectPair(ctx tangine.Context, b tangine.Backing) error {
+	s, e := tangine.Arg[observation](ctx, b, "sample")
 	if e != nil {
 		return e
 	}
@@ -86,27 +86,27 @@ func SelectPair(ctx toulmin.Context, b toulmin.Backing) error {
 }
 
 // PairEvidence computes measurements only for a valid pair of hypotheses.
-func PairEvidence(ctx toulmin.Context, b toulmin.Backing) error {
-	rows, e := toulmin.Arg[[]any](ctx, b, "samples")
+func PairEvidence(ctx tangine.Context, b tangine.Backing) error {
+	rows, e := tangine.Arg[[]any](ctx, b, "samples")
 	if e != nil {
 		return e
 	}
-	ref, e := toulmin.Arg[[]byte](ctx, b, "reference")
+	ref, e := tangine.Arg[[]byte](ctx, b, "reference")
 	if e != nil {
 		return e
 	}
-	labels, e := toulmin.Arg[[]byte](ctx, b, "labels")
+	labels, e := tangine.Arg[[]byte](ctx, b, "labels")
 	if e != nil {
 		return e
 	}
-	pixels, e := toulmin.Arg[[]byte](ctx, b, "pixels")
+	pixels, e := tangine.Arg[[]byte](ctx, b, "pixels")
 	if e != nil {
 		return e
 	}
 	var coeff []byte
 	useFit := b.Find("in:coefficients") != nil
 	if useFit {
-		coeff, e = toulmin.Arg[[]byte](ctx, b, "coefficients")
+		coeff, e = tangine.Arg[[]byte](ctx, b, "coefficients")
 		if e != nil {
 			return e
 		}

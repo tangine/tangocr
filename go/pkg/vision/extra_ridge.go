@@ -9,8 +9,8 @@ import (
 	"runtime"
 	"sync"
 
-	"github.com/toulminhq/tangocr/go/pkg/codeblock"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangocr/go/pkg/codeblock"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 const (
@@ -149,16 +149,16 @@ func (m *extraFit) measure(q *extraVector, train []extraVector) margins {
 	return margins{aux: gaps(aux), joint: gaps(joint), upperContrast: contrast}
 }
 
-func extraMargins(ctx toulmin.Context, b toulmin.Backing, labels []byte, n int) ([]margins, error) {
-	ref, err := toulmin.Arg[[]byte](ctx, b, "reference")
+func extraMargins(ctx tangine.Context, b tangine.Backing, labels []byte, n int) ([]margins, error) {
+	ref, err := tangine.Arg[[]byte](ctx, b, "reference")
 	if err != nil {
 		return nil, err
 	}
-	query, err := toulmin.Arg[[]byte](ctx, b, "pixels")
+	query, err := tangine.Arg[[]byte](ctx, b, "pixels")
 	if err != nil {
 		return nil, err
 	}
-	data, err := toulmin.Arg[[]byte](ctx, b, "extra")
+	data, err := tangine.Arg[[]byte](ctx, b, "extra")
 	if err != nil {
 		return nil, err
 	}
