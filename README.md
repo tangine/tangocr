@@ -16,7 +16,7 @@ func features(pixels [784]byte) codeblock.Features {
 }
 ```
 
-위 예제는 입력 형식을 보여줍니다. 일부 채널은 같은 배치의 다른 이미지에 영향을 받습니다. 원래의 스케일을 재현하려면 데이터셋 순서를 지켜 연속된 200장씩 처리하세요. MNIST 시스템의 더 넓은 관측 범위는 [순위 계산 코드](https://github.com/tangine/mnist/blob/main/pkg/dataset/rank_digits.go)와 [MeasureStrokes](go/pkg/vision/strokes.go)를 참조하세요.
+위 예제는 입력 형식을 보여줍니다. 일부 채널은 같은 배치의 다른 이미지에 영향을 받습니다. 원래의 스케일을 재현하려면 데이터셋 순서를 지켜 연속된 200장씩 처리하세요. MNIST 시스템의 더 넓은 관측 범위는 [순위 계산 코드](https://github.com/tangine/mnist/blob/main/yongol/cli/custom/pkg/dataset/rank_digits.go)와 [MeasureStrokes](go/pkg/vision/strokes.go)를 참조하세요.
 
 ## 경합 검토
 
