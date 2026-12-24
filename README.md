@@ -1,6 +1,6 @@
 # tangocr
 
-[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/tangine/tangocr/releases)
+[![version](https://img.shields.io/badge/version-v1.0.2-blue)](https://github.com/tangine/tangocr/releases)
 
 손글씨 숫자의 특징을 측정하는 Go 및 TANGDOWN 함수입니다. 분류 규칙과 데이터셋 구조, 평가 결과는 [tangine/mnist](https://github.com/tangine/mnist)에서 확인할 수 있습니다.
 
